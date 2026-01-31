@@ -1,0 +1,38 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model WorkLog {
+  id        String   @id @default(cuid())
+  date      DateTime @unique @db.Date
+  content   String   @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([date])
+}
+
+model GeneratedReview {
+  id          String   @id @default(cuid())
+  title       String
+  startDate   DateTime @db.Date
+  endDate     DateTime @db.Date
+  criteria    Json     // Array of criteria strings
+  results     Json     // LLM generated results
+  provider    String   // openai, anthropic, ollama
+  generatedAt DateTime @default(now())
+
+  @@index([generatedAt])
+}
+
+model Settings {
+  key   String @id
+  value String @db.Text
+}
